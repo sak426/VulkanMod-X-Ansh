@@ -50,12 +50,45 @@ public abstract class Options {
         optionPages.add(page);
 
         page = new OptionPage(
+                "Ansh Extras",
+                Options.getAnshExtrasOpts()
+        );
+        optionPages.add(page);
+
+        page = new OptionPage(
                 Component.translatable("vulkanmod.options.pages.other").getString(),
                 Options.getOtherOpts()
         );
         optionPages.add(page);
 
         return optionPages;
+    }
+
+    public static OptionBlock[] getAnshExtrasOpts() {
+        return new OptionBlock[]{
+                new OptionBlock("Sodium-Style Controls", new Option<?>[]{
+                        new SwitchOption(Component.literal("Show FPS & RAM HUD"),
+                                v -> config.showFpsHud = v,
+                                () -> config.showFpsHud)
+                                .setTooltip(v -> Component.literal("Displays lightweight FPS and Memory usage on screen."))
+                                .setImpact(PerformanceImpact.LOW),
+                        new SwitchOption(Component.literal("Render Fog"),
+                                v -> config.fogEnabled = v,
+                                () -> config.fogEnabled)
+                                .setTooltip(v -> Component.literal("Disable world fog for clearer view & extra FPS."))
+                                .setImpact(PerformanceImpact.LOW),
+                        new SwitchOption(Component.literal("Render Particles"),
+                                v -> config.particlesEnabled = v,
+                                () -> config.particlesEnabled)
+                                .setTooltip(v -> Component.literal("Disable all particles for massive FPS boost in PvP & farms."))
+                                .setImpact(PerformanceImpact.HIGH),
+                        new SwitchOption(Component.literal("Render Weather"),
+                                v -> config.weatherEnabled = v,
+                                () -> config.weatherEnabled)
+                                .setTooltip(v -> Component.literal("Disable rain and snow rendering to stop frame drops."))
+                                .setImpact(PerformanceImpact.MEDIUM)
+                })
+        };
     }
 
     public static OptionBlock[] getVideoOpts() {
@@ -221,8 +254,6 @@ public abstract class Options {
                 })
                 .setImpact(PerformanceImpact.MEDIUM);
 
-
-
         var maxAnisotropyOption = new RangeOption(Component.translatable("options.maxAnisotropy"),
                                                   1, 3, 1,
                                                   value -> {
@@ -298,11 +329,6 @@ public abstract class Options {
                                         () -> (int) (mcOptions.chunkSectionFadeInTime().get() * 20))
                                 .setTranslator(value -> Component.literal(String.valueOf(value / 20.0f)))
                                 .setTooltip(v -> Component.translatable("options.chunkFade.tooltip")),
-                        // TODO: improved transparency
-//                        new SwitchOption(Component.translatable("options.improvedTransparency"),
-//                                         value -> minecraftOptions.improvedTransparency().set(value),
-//                                         () -> minecraftOptions.improvedTransparency().get())
-//                                .setTooltip(Component.translatable("options.improvedTransparency.tooltip")),
                         new CyclingOption<>(Component.translatable("options.ao"),
                                 new Integer[]{LightMode.FLAT, LightMode.SMOOTH, LightMode.SUB_BLOCK},
                                 value -> {
