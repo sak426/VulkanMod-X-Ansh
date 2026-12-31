@@ -3,14 +3,15 @@
   "id": "vulkanmod",
   "version": "${version}",
 
-  "name": "VulkanMod",
-  "description": "Bring Vulkan to Minecraft!",
+  "name": "VulkanMod X Ansh",
+  "description": "High-FPS Vulkan renderer with Sodium-style controls & mobile GPU optimizations.",
   "authors": [
-    "Collateral"
+    "Ansh",
+    "Collateral (Original VulkanMod)"
   ],
   "contact": {
     "homepage": "",
-    "sources": "https://github.com/xCollateral/VulkanMod"
+    "sources": "https://github.com/sak426/VulkanMod-X-Ansh"
   },
 
   "icon": "assets/vulkanmod/vlogo.png",
