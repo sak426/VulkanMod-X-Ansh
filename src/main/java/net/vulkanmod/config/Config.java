@@ -15,8 +15,9 @@ public class Config {
     public VideoModeSet.VideoMode videoMode = VideoModeSet.getDummy().getVideoMode();
     public int windowMode = 0;
 
-    public int advCulling = 2;
-    public boolean indirectDraw = true;
+    // Mobile-safe & High-FPS defaults (VulkanMod X Ansh)
+    public int advCulling = 1;
+    public boolean indirectDraw = false;
 
     public boolean uniqueOpaqueLayer = true;
     public boolean entityCulling = true;
@@ -25,15 +26,21 @@ public class Config {
 
     public int ambientOcclusion = 1;
     public int frameQueueSize = 2;
-    public int builderThreads = 0;
+    public int builderThreads = 2;
 
     public boolean backFaceCulling = true;
-    public boolean textureAnimations = true;
+    public boolean textureAnimations = false;
+
+    // Sodium-style extra toggles (VulkanMod X Ansh)
+    public boolean fogEnabled = false;
+    public boolean particlesEnabled = true;
+    public boolean weatherEnabled = true;
+    public boolean showFpsHud = true;
 
     public void write() {
         if (!Files.exists(CONFIG_PATH.getParent())) {
             try {
-                Files.createDirectories(CONFIG_PATH);
+                Files.createDirectories(CONFIG_PATH.getParent());
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -54,17 +61,18 @@ public class Config {
             .create();
 
     public static Config load(Path path) {
-        Config config;
+        Config config = null;
         Config.CONFIG_PATH = path;
 
         if (Files.exists(path)) {
             try (FileReader fileReader = new FileReader(path.toFile())) {
                 config = GSON.fromJson(fileReader, Config.class);
-            } catch (IOException exception) {
-                throw new RuntimeException(exception.getMessage());
+            } catch (Exception exception) {
+                exception.printStackTrace();
             }
         }
-        else {
+
+        if (config == null) {
             config = new Config();
             config.write();
         }
