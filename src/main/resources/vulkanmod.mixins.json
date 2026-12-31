@@ -104,7 +104,10 @@
     "compatibility.PostPassM",
 
     "voxel.VoxelShapeMixin",
-    "fix.MainMixin"
+    "fix.MainMixin",
+
+    "ansh.AnshHudMixin",
+    "ansh.AnshParticleMixin"
   ],
   "injectors": {
     "defaultRequire": 1
